@@ -46,12 +46,12 @@ parsuj_pgn <- function(sciezka_pgn) {
   
   tagi_pgn <- c(
     "Event", "Date", "Round", "White", "Black", "Result",
-    "WhiteTitle", "BlackTitle", "WhiteElo", "BlackElo", "ECO"
+    "WhiteElo", "BlackElo", "ECO"
   )
   
   nazwy_kolumn <- c(
     "turniej", "data", "runda", "bialy", "czarny", "wynik",
-    "tytul_bialy", "tytul_czarny", "elo_bialy", "elo_czarny", "eco"
+    "elo_bialy", "elo_czarny", "eco"
   )
   
   linie_nag <- linie[czy_naglowek]
@@ -114,25 +114,6 @@ surowe_partie <- do.call(rbind, lista_partii)
 surowe_partie$elo_bialy <- suppressWarnings(as.integer(surowe_partie$elo_bialy))
 surowe_partie$elo_czarny <- suppressWarnings(as.integer(surowe_partie$elo_czarny))
 surowe_partie$nr_rundy <- suppressWarnings(as.integer(sub("^([0-9]+).*", "\\1", surowe_partie$runda)))
-
-turnieje_z_tytulami <- unique(surowe_partie$turniej[
-  (!is.na(surowe_partie$tytul_bialy) & surowe_partie$tytul_bialy != "") |
-    (!is.na(surowe_partie$tytul_czarny) & surowe_partie$tytul_czarny != "")
-])
-
-ma_tytuly <- surowe_partie$turniej %in% turnieje_z_tytulami
-
-surowe_partie$tytul_bialy <- ifelse(
-  !is.na(surowe_partie$tytul_bialy) & surowe_partie$tytul_bialy != "",
-  surowe_partie$tytul_bialy,
-  ifelse(ma_tytuly, "Bez tytułu", "Brak danych")
-)
-
-surowe_partie$tytul_czarny <- ifelse(
-  !is.na(surowe_partie$tytul_czarny) & surowe_partie$tytul_czarny != "",
-  surowe_partie$tytul_czarny,
-  ifelse(ma_tytuly, "Bez tytułu", "Brak danych")
-)
 
 wzorzec_silniki <- "TCEC|Computer|Engine|Stockfish|Lc0|Komodo|CCC"
 
